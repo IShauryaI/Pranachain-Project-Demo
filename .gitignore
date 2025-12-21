@@ -1,0 +1,19 @@
+# Virtual Environment Files (Ignore these!)
+venv/
+bin/
+lib/
+share/
+pyvenv.cfg
+__pycache__/
+
+# Frontend Dependencies
+frontend/node_modules/
+
+# Security and Local Data
+*.env
+*.sqlite3
+.DS_Store
+.idea/
+
+# But KEEP these model files
+!*.pkl
