@@ -37,20 +37,16 @@ const LoginPage = () => {
     setLoading(true);
 
     try {
-      console.log('Submitting login with:', { email: formData.email });
 
       const user = await login(formData.email, formData.password);
 
-      console.log('Login successful, user:', user);
 
       toast.success(`Welcome back, ${user.first_name || user.username}!`);
 
       // Redirect based on user type
       if (user.user_type === 'doctor') {
-        console.log('Redirecting to doctor dashboard');
         navigate('/doctor/dashboard', { replace: true });
       } else {
-        console.log('Redirecting to patient dashboard');
         navigate('/patient/dashboard', { replace: true });
       }
     } catch (error) {

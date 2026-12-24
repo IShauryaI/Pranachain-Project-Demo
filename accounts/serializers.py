@@ -5,6 +5,7 @@ Serializers for authentication
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from django.contrib.auth import authenticate
+from django.contrib.auth.password_validation import validate_password
 from .models import User
 
 
@@ -22,70 +23,17 @@ class EmailTokenObtainPairSerializer(TokenObtainPairSerializer):
             del self.fields['username']
 
     def validate(self, attrs):
-        email = attrs.get('email')
-        password = attrs.get('password')
-
-        print(f"\n{'=' * 60}")
-        print(f"Login attempt for email: {email}")
-        print(f"{'=' * 60}")
-
-        if not email or not password:
-            raise serializers.ValidationError({'error': 'Email and password are required'})
-
-        # Find user by email
-        try:
-            user_obj = User.objects.get(email=email)
-            print(f"✓ User found: {user_obj.username}")
-            print(f"  User active: {user_obj.is_active}")
-            print(f"  Has usable password: {user_obj.has_usable_password()}")
-        except User.DoesNotExist:
-            print(f"✗ No user found with email: {email}")
+        user = authenticate(request=self.context.get('request'), username=self._username(attrs['email']), password=attrs['password'])
+        # The same answer for a wrong email and a wrong password, so nobody can test which emails exist.
+        if user is None:
             raise serializers.ValidationError({'error': 'Invalid email or password'})
-        except User.MultipleObjectsReturned:
-            print(f"✗ Multiple users found with email: {email}")
-            raise serializers.ValidationError({'error': 'Multiple accounts found. Contact support.'})
+        refresh = self.get_token(user)
+        return {'refresh': str(refresh), 'access': str(refresh.access_token), 'user': UserSerializer(user).data}
 
-        # Check password manually first
-        from django.contrib.auth.hashers import check_password
-        password_valid = check_password(password, user_obj.password)
-        print(f"  Password check result: {password_valid}")
-
-        if not password_valid:
-            print(f"✗ Password incorrect for user: {user_obj.username}")
-            raise serializers.ValidationError({'error': 'Invalid email or password'})
-
-        # Now authenticate (should work since we verified password)
-        from django.contrib.auth import authenticate
-        authenticated_user = authenticate(
-            request=self.context.get('request'),
-            username=user_obj.username,
-            password=password
-        )
-
-        print(f"  Authentication result: {authenticated_user is not None}")
-
-        if not authenticated_user:
-            print(f"✗ Authentication failed even though password was correct")
-            # Use the user object directly since password was verified
-            authenticated_user = user_obj
-
-        if not authenticated_user.is_active:
-            print(f"✗ User account is disabled")
-            raise serializers.ValidationError({'error': 'User account is disabled'})
-
-        print(f"✓ Login successful for: {authenticated_user.username}")
-        print(f"{'=' * 60}\n")
-
-        # Generate tokens
-        refresh = self.get_token(authenticated_user)
-
-        data = {
-            'refresh': str(refresh),
-            'access': str(refresh.access_token),
-            'user': UserSerializer(authenticated_user).data
-        }
-
-        return data
+    @staticmethod
+    def _username(email):
+        user = User.objects.filter(email__iexact=email).first()
+        return user.username if user else ''
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -137,6 +85,14 @@ class UserSerializer(serializers.ModelSerializer):
         read_only_fields = ['id', 'created_at', 'updated_at']
 
 
+class DoctorSerializer(serializers.ModelSerializer):
+    """What a patient may see about a doctor."""
+
+    class Meta:
+        model = User
+        fields = ['id', 'first_name', 'last_name', 'email']
+
+
 class RegisterSerializer(serializers.ModelSerializer):
     """
     Serializer for user registration.
@@ -171,24 +127,15 @@ class RegisterSerializer(serializers.ModelSerializer):
     def validate(self, data):
         if data['password'] != data['password_confirm']:
             raise serializers.ValidationError({"password": "Passwords must match."})
+        validate_password(data['password'])
         return data
 
     def create(self, validated_data):
         validated_data.pop('password_confirm')
 
-        print(f"\n{'=' * 60}")
-        print(f"Creating new user: {validated_data['username']}")
-        print(f"Email: {validated_data['email']}")
-        print(f"{'=' * 60}\n")
 
         # Use create_user to ensure password is hashed
-        user = User.objects.create_user(**validated_data)
-
-        print(f"✓ User created successfully")
-        print(f"  Has usable password: {user.has_usable_password()}")
-        print(f"{'=' * 60}\n")
-
-        return user
+        return User.objects.create_user(**validated_data)
 
 
 class ProfileUpdateSerializer(serializers.ModelSerializer):

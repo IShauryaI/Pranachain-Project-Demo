@@ -17,3 +17,7 @@ frontend/node_modules/
 
 # But KEEP these model files
 !*.pkl
+
+# Private data made while the app runs
+private/
+media/shap_charts/
