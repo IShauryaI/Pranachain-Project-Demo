@@ -1,0 +1,20 @@
+{
+  "real_patients": 400,
+  "generated_records": 40000,
+  "real_patients_5_fold": {
+    "accuracy_percent": 94.5,
+    "found_percent": 91.2
+  },
+  "real_patients_with_generated_training_only": {
+    "accuracy_percent": 87.5,
+    "found_percent": 80.0
+  },
+  "generated_records_held_back": {
+    "accuracy_percent": 98.1,
+    "found_percent": 98.7
+  },
+  "generated_records_with_five_common_values": {
+    "accuracy_percent": 97.5,
+    "found_percent": 98.2
+  }
+}

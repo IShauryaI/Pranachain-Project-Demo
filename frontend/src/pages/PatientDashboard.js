@@ -8,7 +8,6 @@
  */
 
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { reportAPI, predictionAPI } from '../services/api';
 import toast from 'react-hot-toast';
 import {
@@ -44,7 +43,6 @@ import {
 } from '@mui/icons-material';
 
 const PatientDashboard = () => {
-  const navigate = useNavigate();
   const [reports, setReports] = useState([]);
   const [predictions, setPredictions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -57,7 +55,6 @@ const PatientDashboard = () => {
   }, []);
 
   const loadData = async () => {
-    console.log('Loading data...');
     try {
       const [reportsRes, predictionsRes] = await Promise.all([
         reportAPI.list(),
@@ -128,7 +125,7 @@ const PatientDashboard = () => {
 
   const handleViewReport = (reportId) => {
     // Navigate to report detail page
-    toast.info('Report detail view coming soon');
+    toast('Report detail view coming soon');
   };
 
   const handleDeleteReport = async (reportId) => {

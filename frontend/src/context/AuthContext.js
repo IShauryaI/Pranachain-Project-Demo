@@ -40,10 +40,8 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     try {
       setLoading(true);
-      console.log('AuthContext: Attempting login for:', email);
 
       const response = await authAPI.login({ email, password });
-      console.log('AuthContext: Login response:', response.data);
 
       // Extract data from response
       const { access, refresh, user } = response.data;
@@ -57,13 +55,11 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('refresh_token', refresh);
       localStorage.setItem('user', JSON.stringify(user));
 
-      console.log('AuthContext: Tokens stored, setting user state');
 
       // Update state
       setUser(user);
       setLoading(false);
 
-      console.log('AuthContext: Login complete, returning user:', user);
       return user;
     } catch (error) {
       setLoading(false);
@@ -81,10 +77,8 @@ export const AuthProvider = ({ children }) => {
   const register = async (data) => {
     try {
       setLoading(true);
-      console.log('AuthContext: Attempting registration');
 
       const response = await authAPI.register(data);
-      console.log('AuthContext: Registration response:', response.data);
 
       const { user: userData, tokens } = response.data;
 
@@ -100,7 +94,6 @@ export const AuthProvider = ({ children }) => {
       setUser(userData);
       setLoading(false);
 
-      console.log('AuthContext: Registration complete');
       return { success: true, user: userData };
     } catch (error) {
       setLoading(false);
@@ -113,7 +106,6 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    console.log('AuthContext: Logging out');
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
     localStorage.removeItem('user');

@@ -8,7 +8,6 @@ import { useAuth } from '../../context/AuthContext';
 import {
   Box,
   Drawer,
-  AppBar,
   Toolbar,
   List,
   Typography,
