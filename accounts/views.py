@@ -14,7 +14,8 @@ from .serializers import (
     UserSerializer,
     RegisterSerializer,
     ProfileUpdateSerializer,
-    EmailTokenObtainPairSerializer
+    EmailTokenObtainPairSerializer,
+    DoctorSerializer,
 )
 
 
@@ -88,14 +89,12 @@ class ProfileView(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
-class UserListView(generics.ListAPIView):
+class DoctorListView(generics.ListAPIView):
     """
-    List all users (for doctors to find patients/doctors).
+    List doctors by name and email, so a patient can choose who to share results with.
 
-    GET /api/auth/users/
+    GET /api/auth/doctors/
     """
     permission_classes = [IsAuthenticated]
-    serializer_class = UserSerializer
-
-    def get_queryset(self):
-        return User.objects.exclude(id=self.request.user.id)
+    serializer_class = DoctorSerializer
+    queryset = User.objects.filter(user_type='doctor', is_active=True).order_by('last_name', 'first_name')

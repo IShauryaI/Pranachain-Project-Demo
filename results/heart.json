@@ -1,0 +1,11 @@
+{
+  "people": 301717,
+  "test_people": 60344,
+  "limit": 0.09,
+  "roc_auc": 0.837,
+  "found_percent": 80.6,
+  "flagged_percent": 32.9,
+  "flagged_who_have_it_percent": 22.1,
+  "accuracy_percent": 72.7,
+  "have_heart_disease_percent": 9.0
+}

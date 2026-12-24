@@ -7,6 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { predictionAPI } from '../services/api';
 import toast from 'react-hot-toast';
+import config from '../config';
 import {
   Container,
   Box,
@@ -183,7 +184,7 @@ const getIndicatorInfo = (key, value, diseaseType) => {
       sg: { name: 'Specific Gravity', unit: '', min: 1.015, max: 1.025 },
       gfr: { name: 'GFR (Glomerular Filtration Rate)', unit: 'mL/min', min: 90, max: 120 },
       rbcc: { name: 'RBC Count', unit: 'millions/cmm', min: 4.5, max: 6.0 },
-      al: { name: 'Albumin', unit: 'g/dL', min: 0, max: 1 },
+      al: { name: 'Protein in Urine', unit: '(0 to 5)', min: 0, max: 1 },
       dm: { name: 'Diabetes Mellitus', unit: '', min: 0, max: 0 },
       htn: { name: 'Hypertension', unit: '', min: 0, max: 0 },
       sod: { name: 'Sodium', unit: 'mEq/L', min: 135, max: 145 },
@@ -238,7 +239,6 @@ const PredictionDetailPage = () => {
   const loadPrediction = async () => {
     try {
       const response = await predictionAPI.get(id);
-      console.log('Prediction details:', response.data);
       setPrediction(response.data);
     } catch (error) {
       console.error('Load prediction error:', error);
@@ -568,7 +568,7 @@ const PredictionDetailPage = () => {
                         </Typography>
                         <Box
                           component="img"
-                          src={`http://localhost:8000/media/${prediction.shap_chart_path}`}
+                          src={`${config.MEDIA_URL}/${prediction.shap_chart_path}`}
                           alt="Feature Analysis"
                           sx={{
                             width: '100%',
@@ -596,7 +596,7 @@ const PredictionDetailPage = () => {
                           </Typography>
                           <Box
                             component="img"
-                            src={`http://localhost:8000/media/${prediction.shap_chart_path.replace('_waterfall', '_summary')}`}
+                            src={`${config.MEDIA_URL}/${prediction.shap_chart_path.replace('_waterfall', '_summary')}`}
                             alt="Feature Importance"
                             sx={{
                               width: '100%',
@@ -608,7 +608,6 @@ const PredictionDetailPage = () => {
                               p: 1
                             }}
                             onError={(e) => {
-                              console.log('Summary chart not available');
                               e.target.style.display = 'none';
                             }}
                           />
@@ -675,7 +674,7 @@ const PredictionDetailPage = () => {
                   <Alert severity="success" sx={{ mt: 2 }}>
                     <Typography variant="body2">
                       ✓ Last reviewed by: {prediction.reviewed_by_name || 'Doctor'} on{' '}
-                      {new Date(prediction.updated_at).toLocaleDateString()}
+                      {new Date(prediction.created_at).toLocaleDateString()}
                     </Typography>
                   </Alert>
                 )}

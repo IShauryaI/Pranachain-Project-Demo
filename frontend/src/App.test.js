@@ -1,8 +1,6 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import config from './config';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+test('the website knows where the server is', () => {
+  expect(config.API_BASE_URL).toMatch(/\/api$/);
+  expect(config.MEDIA_URL).toMatch(/\/media$/);
 });
