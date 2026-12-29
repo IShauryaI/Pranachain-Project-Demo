@@ -122,6 +122,18 @@ The team built the first version. The report reader, access rules, kidney and he
 
 ## Screenshots
 
+The current version, with a made-up patient and a public sample report:
+
+![What a doctor sees after the patient shares the results](docs/screenshots/doctor-dashboard.png)
+
+*What a doctor sees after the patient shares the results*
+
+![Which blood values raised or lowered the diabetes risk](docs/screenshots/what-moved-the-result.png)
+
+*Which blood values raised or lowered the diabetes risk*
+
+The first version, from November 2025:
+
 **Patient Dashboard**
 
 <img width="1147" height="994" alt="Screenshot 2025-11-20 at 9 24 53 AM" src="https://github.com/user-attachments/assets/48daa245-1f88-4f59-abf9-aabdc4659bb8" />
