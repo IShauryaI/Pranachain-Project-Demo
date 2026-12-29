@@ -1,5 +1,13 @@
 # HealthBeacon
 
+<img width="1600" height="379" alt="PranaChain logo" src="https://github.com/user-attachments/assets/618d7748-bf0c-406b-a617-6fc8fc083d3a" />
+
+[![University of Windsor](https://img.shields.io/badge/University-of%20Windsor-003DA5)](https://www.uwindsor.ca/)
+[![Tests](https://github.com/IShauryaI/Pranachain-Project-Demo/actions/workflows/test.yml/badge.svg)](https://github.com/IShauryaI/Pranachain-Project-Demo/actions/workflows/test.yml)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Django 5.2](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+
 A web app that reads a blood report, estimates the risk of three diseases, and lets the patient decide which doctors can see the results. It was built by a team of five for the Pranachain project at the University of Windsor in Fall 2025.
 
 > This is a student project for learning. It is not a medical device and does not replace a doctor.
@@ -99,6 +107,8 @@ The tests upload a sample lab report, check all three results, and make sure a d
 - The older heart models in `models` (`knn_model.pkl`, `dt_model.pkl`, `transformer.pkl`, `scaler.pkl`) are no longer used.
 
 ## Team
+
+<img width="1226" height="698" alt="The five members of Team R.O.B.O.T.S, Group 16" src="https://github.com/user-attachments/assets/a3f6f28a-1a82-4c98-9785-34536e6b6ffe" />
 
 | Name | Work |
 | --- | --- |
